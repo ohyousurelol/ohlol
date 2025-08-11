@@ -1,0 +1,41 @@
+modules = ["nodejs-20"]
+[agent]
+expertMode = true
+
+[nix]
+channel = "stable-25_05"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Discord Bot"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "discord-bot-test"
+
+[[workflows.workflow]]
+name = "Discord Bot"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm install && echo \"Dependencies installed successfully!\" && echo \"Starting Discord Bot...\" && node bot.js"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "discord-bot-test"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "echo '{\"name\":\"discord-bot\",\"version\":\"1.0.0\",\"main\":\"bot.js\",\"scripts\":{\"start\":\"node bot.js\"},\"dependencies\":{\"discord.js\":\"^14.14.1\",\"dotenv\":\"^16.3.1\"}}' > package.json && npm install && echo \"# Discord Bot Token (keep this secret!)\" > .env && echo \"DISCORD_TOKEN=test_token_placeholder\" >> .env && echo \"CLIENT_ID=test_client_id_placeholder\" >> .env && node bot.js"
